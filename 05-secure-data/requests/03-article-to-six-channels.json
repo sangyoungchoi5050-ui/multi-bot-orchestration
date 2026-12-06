@@ -1,0 +1,36 @@
+{
+  "request_id": "R-2026-1208-003",
+  "received_at": "2026-12-08T14:00:00+09:00",
+  "channel": "chat",
+  "requested_by": "Owner",
+  "due": "2026-12-09T07:00:00+09:00",
+  "task": "원본 글 1편을 블로그·숏폼 대본·인스타 캡션·링크드인·뉴스레터로 바꾸고 게시 일정 초안 작성",
+  "inputs": [
+    {"ref": "drafts/2026-12-08-source-article.md", "what": "원본 2,400자, 검증된 수치 3개", "owner": "marketing"},
+    {"ref": "brand/voice-guide.md", "what": "말투·금지 표현", "owner": "marketing"}
+  ],
+  "constraints": [
+    "출처 있는 수치만 사용",
+    "금지 표현: 최초, 최고, 100%, 보장",
+    "인스타 캡션 2,200자 이내",
+    "플랫폼별 길이·훅 규칙 준수",
+    "게시 전 검증 필수, 게시는 주인 승인 후"
+  ],
+  "acceptance": [
+    "5개 채널 산출물 + 이미지 프롬프트 3개",
+    "채널별 글자 수 규격 통과",
+    "모든 주장에 근거",
+    "일정 초안은 요일·시각만, 예약은 승인 후"
+  ],
+  "masking": {
+    "고객 사례": "고객 A (업종만 표기)",
+    "성과 수치": "측정 기준과 함께 표기, 없으면 삭제"
+  },
+  "expected_route": ["marketing", "verifier", "lead"],
+  "external_action": {
+    "action": "publish + schedule",
+    "target": "blog, instagram, linkedin, newsletter",
+    "note": "초안 5건과 일정에 대한 승인 1회. 수정 시 재검증"
+  },
+  "note": "가상의 원본 글과 브랜드 말투를 사용하는 예시입니다. 실제 거래처·성과 수치는 없습니다."
+}
