@@ -33,6 +33,7 @@ That is the whole model. The page makes it visible; the prompts make it reproduc
 | # | Part | Where |
 |---|---|---|
 | ① | **Working program** — interactive architecture & simulator | `01-pgm/index.html` |
+| ①-2 | **Live runner** — calls Claude to route, work, verify and stop for approval | `01-pgm/live.en.html` (English) · `01-pgm/live.html` (Korean) |
 | ② | **Standard prompts** — 11 role prompts + shared protocol (EN/KO/JSON) | `02-standard-prompts/` |
 | ③ | **User manual** — ten-minute tour, how to stand up your own team | `README.md` · `README.ko.md` · `03-user-guide/` |
 | ④ | **Tech spec** — data model, state machine, i18n, extension, limits, tests | `04-tech-spec/` |
@@ -76,6 +77,23 @@ The page is bilingual: **EN / 한국어** in the header.
 
 ---
 
+## The live runner
+
+The simulator replays a script. The live runner calls Claude to do real work.
+
+1. Attach `01-pgm/live.en.html` to a Claude conversation and ask: "Make this file an artifact that can call Claude."
+2. Enter a task and source material, then press **Run**. The first run asks for permission to use Claude.
+3. The lead routes it, a specialist works, the verifier checks. On FAIL, only the flagged parts are revised and verified again.
+4. If something would be published or sent, it stops for your approval. You still carry out the action yourself.
+
+- **Saver mode** (default): 1 specialist, 1 revision. Length and banned-word checks do not call Claude.
+- US and Korean phone numbers, emails and ID numbers are masked before sending. Names are not.
+- Runs use the Claude usage of whoever opens it.
+- Opened directly in a browser or on GitHub Pages, the page displays but does not run.
+- Tested on 10 tasks with prewritten bot answers. The quality of real model answers has not been verified yet.
+
+---
+
 ## Stand up your own team
 
 1. Create one bot per role and paste the matching prompt from `02-standard-prompts/`.
@@ -108,7 +126,7 @@ Test with `05-secure-data/requests/`: send one to the lead and compare its routi
 - Personal data is masked: `김**`, `A사`, `010-****-****`; amounts use bands.
 - No patent number, patent claim analysis, client contract value, credential or server path appears
   in this repository. See `05-secure-data/README.md` for the convention.
-- The page makes no network request.
+- The simulator (`index.html`) makes no network request. The live runner sends the task and material you enter to Claude, and loads web fonts.
 
 If you adapt this template, keep your real configuration outside the public copy. The
 template is useful because it is generic.
@@ -120,7 +138,7 @@ template is useful because it is generic.
 ```text
 .
 ├─ README.md / README.ko.md
-├─ 01-pgm/index.html
+├─ 01-pgm/ (index.html, live.html, live.en.html)
 ├─ 02-standard-prompts/
 │  ├─ bot-prompts.en.md
 │  ├─ bot-prompts.ko.md
