@@ -88,6 +88,8 @@ The simulator replays a script. The live runner calls Claude to do real work.
 
 - **Saver mode** (default): 1 specialist, 1 revision. Length and banned-word checks do not call Claude.
 - US and Korean phone numbers, emails and ID numbers are masked before sending. Names are not.
+- Tasks that need current facts, such as news, stop before writing and ask whether to use web search. With search on, parts of the task and material may go out as search terms.
+- When the verifier blocks a draft, the page shows the cause and the fix, and one button revises and verifies again.
 - Runs use the Claude usage of whoever opens it.
 - Opened directly in a browser or on GitHub Pages, the page displays but does not run.
 - Tested on 10 tasks with prewritten bot answers. The quality of real model answers has not been verified yet.
