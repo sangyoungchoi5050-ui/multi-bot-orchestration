@@ -92,7 +92,7 @@ The simulator replays a script. The live runner calls Claude to do real work.
 - When the verifier blocks a draft, the page shows the cause and the fix, and one button revises and verifies again.
 - Runs use the Claude usage of whoever opens it.
 - Opened directly in a browser or on GitHub Pages, the page displays but does not run.
-- Tested on 10 tasks with prewritten bot answers. The quality of real model answers has not been verified yet.
+- Tested on 10 tasks with prewritten bot answers. On 2026-12-30 the repository owner ran the Korean version with real Claude and web search on a daily news briefing, stock closing prices and company disclosures, and reported good results. Other tasks and the English version have not been checked with a real model. Check prices and disclosures against the original source before using them.
 
 ---
 
