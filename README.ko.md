@@ -32,6 +32,7 @@ open 01-pgm/index.html
 |---|---|---|
 | ① | **동작 PGM** — 인터랙티브 구조·시뮬레이터 | `01-pgm/index.html` |
 | ①-2 | **실행기** — Claude를 실제로 호출해 배분·작업·검증·승인을 수행 | `01-pgm/live.html`(한국어) · `01-pgm/live.en.html`(영어) |
+| ①-3 | **PC판 실행기** — Claude·ChatGPT·Gemini를 API 키로 골라 쓰고, 작업 AI와 검증 AI를 따로 지정 | `01-pgm/pc/` |
 | ② | **표준 프롬프트** — 역할 11개 + 공통 프로토콜(한·영·JSON) | `02-standard-prompts/` |
 | ③ | **사용설명서** — 10분 체험, 내 팀 세우기 | `README.md` · `README.ko.md` · `03-user-guide/` |
 | ④ | **사용기술서** — 데이터 모델·상태 기계·다국어·확장·한계·검수 | `04-tech-spec/` |
@@ -92,6 +93,18 @@ open 01-pgm/index.html
 
 ---
 
+## PC판 실행기 (Claude · ChatGPT · Gemini)
+
+1. Python 3.8 이상을 설치하고 저장소를 내려받습니다(**Code → Download ZIP**).
+2. Windows는 `01-pgm/pc/start.bat`을 더블클릭하고, Mac은 `sh 01-pgm/pc/start.command`를 실행합니다.
+3. **AI 연결**에 API 키를 넣고 작업할 AI와 검증할 AI를 고릅니다.
+
+- API 요금은 구독료와 별개입니다. 키는 PC에 암호화 없이 저장됩니다.
+- 세 회사의 응답을 흉내 낸 서버로 시험했고, 실제 API 키와 Windows에서는 아직 시험하지 않았습니다.
+- 자세한 사용법과 보안 안내: [`01-pgm/pc/README.md`](01-pgm/pc/README.md)
+
+---
+
 ## 내 팀 세우기
 
 1. 역할마다 봇을 만들고 `02-standard-prompts/`의 해당 프롬프트를 붙입니다.
@@ -123,7 +136,7 @@ open 01-pgm/index.html
 - 개인정보는 `김**`, `A사`, `010-****-****`, 금액은 구간으로 마스킹했습니다.
 - 특허번호·patent claim analysis·거래처 계약 금액·자격증명·서버 경로는 한 건도 없습니다. 규칙은
   `05-secure-data/README.md`.
-- 시뮬레이터(`index.html`)는 네트워크 요청을 하지 않습니다. 실행기는 입력한 업무와 자료를 Claude로 보내고, 웹 글꼴을 불러옵니다.
+- 시뮬레이터(`index.html`)는 네트워크 요청을 하지 않습니다. 실행기는 입력한 업무와 자료를 Claude로, PC판은 고른 AI 회사로 보내고, 웹 글꼴을 불러옵니다.
 
 이 템플릿을 변형할 때 실제 설정은 공개 사본 밖에 두세요. 템플릿은 일반적이어야 쓸모가 있습니다.
 
@@ -134,7 +147,7 @@ open 01-pgm/index.html
 ```text
 .
 ├─ README.md / README.ko.md
-├─ 01-pgm/ (index.html, live.html, live.en.html)
+├─ 01-pgm/ (index.html, live.html, live.en.html, pc/)
 ├─ 02-standard-prompts/ (bot-prompts.en.md, .ko.md, .json)
 ├─ 03-user-guide/ (USER-GUIDE.en.md, .ko.md, images/)
 ├─ 04-tech-spec/ (TECH-SPEC.en.md, .ko.md)

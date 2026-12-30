@@ -1,0 +1,27 @@
+<style>#ai{border:2px solid var(--ink);padding:12px 16px;margin:0 0 24px}#ai summary{font-weight:800}#ai select,#ai input{font:inherit;min-height:44px;width:100%;padding:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}.aig{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:12px 0}.aig>div{display:grid;gap:6px;align-content:start}#aim{margin:0}</style>
+<details id="ai"><summary id="ais"></summary><div class="aig" id="aik"></div><div class="aig" id="air"></div><p id="aim" role="status"></p></details>
+<script>{
+const EN=__EN__,t=(k,e)=>EN?e:k,q=i=>document.getElementById(i),mk=(tag,o={},...c)=>{const e=Object.assign(document.createElement(tag),o);e.append(...c);return e};
+const call=async(path,d={},signal)=>{let r;try{r=await(await fetch(path,{method:'POST',headers:{'content-type':'application/json','x-multibot':'__TOKEN__'},body:JSON.stringify(d),signal})).json()}catch(e){throw signal?.aborted?{code:'aborted',message:'aborted'}:{code:'offline',message:t('프로그램이 꺼져 있습니다. 다시 실행하세요.','The program is not running. Start it again.')}}if(r.error)throw r.error;return r};
+let st=null;const lists={},say=m=>q('aim').textContent=m;
+const nameOf=p=>st.providers.find(x=>x.id===p)?.name||'';
+function draw(){const m=st.main,c=st.check,ok=m.p&&m.m;
+ q('ais').textContent=ok?t('AI 연결: ','AI: ')+nameOf(m.p)+' '+m.m+(c.p?t(' · 검증 ',' · verifier ')+nameOf(c.p)+' '+c.m:''):t('AI 연결: 먼저 API 키를 넣으세요','AI connection: add an API key first');
+ q('aik').replaceChildren(...st.providers.map(p=>{const i=mk('input',{type:'password',id:'aikey-'+p.id,autocomplete:'off',placeholder:p.key?t('저장됨. 바꾸려면 새 키 입력','Saved. Enter a new key to replace'):t('API 키 붙여 넣기','Paste API key')}),b=mk('button',{type:'button',textContent:t('저장','Save')}),x=mk('button',{type:'button',textContent:t('키 삭제','Delete key'),hidden:!p.key||p.env});
+  b.onclick=async()=>{if(!i.value.trim())return say(t('키를 먼저 붙여 넣으세요.','Paste a key first.'));say(t('확인 중…','Checking…'));try{st=await call('/api/key',{p:p.id,key:i.value});i.value='';delete lists[p.id];const l=await models(p.id);if(!st.main.p)await set('main',p.id,l.pick);draw();say(p.name+t(' 연결됨',' connected'))}catch(e){if(e.code==='bad_key')try{st=await call('/api/key',{p:p.id,key:''})}catch{}draw();say(e.message)}};
+  x.onclick=async()=>{try{st=await call('/api/key',{p:p.id,key:''});delete lists[p.id];for(const r of['main','check'])if(st[r].p===p.id)await set(r,'','');draw();say(p.name+t(' 키를 지웠습니다.',' key deleted.'))}catch(e){say(e.message)}};
+  return mk('div',{},mk('label',{htmlFor:i.id,textContent:p.name+' '+t(p.key?'(키 있음)':'(키 없음)',p.key?'(key set)':'(no key)')}),i,mk('div',{className:'row'},b,x))}));
+ q('air').replaceChildren(role('main',t('작업할 AI','Working AI')),role('check',t('검증할 AI','Verifying AI')))}
+function role(r,label){const cur=st[r],s=mk('select',{id:'aip-'+r}),m=mk('select',{id:'aim-'+r,ariaLabel:label+' model'});
+ s.append(mk('option',{value:'',textContent:r==='main'?t('선택하세요','Choose'):t('작업할 AI와 같게','Same as working AI')}),...st.providers.filter(p=>p.key).map(p=>mk('option',{value:p.id,textContent:p.name})));s.value=cur.p||'';
+ const fill=l=>{m.replaceChildren(...[...new Set([cur.m,...l].filter(Boolean))].map(v=>mk('option',{value:v,textContent:v})));m.value=cur.m||''};
+ m.hidden=!cur.p;if(cur.p){fill(lists[cur.p]?.models||[]);if(!lists[cur.p]&&st.providers.find(p=>p.id===cur.p)?.key)models(cur.p).then(l=>{if(m.isConnected)fill(l.models)}).catch(e=>say(e.message))}
+ s.onchange=async()=>{try{say('');const p=s.value;await set(r,p,p?(await models(p)).pick:'');draw()}catch(e){draw();say(e.message)}};m.onchange=async()=>{try{await set(r,cur.p,m.value);draw()}catch(e){say(e.message)}};
+ return mk('div',{},mk('label',{htmlFor:s.id,textContent:label}),s,m)}
+const models=async p=>lists[p]||(lists[p]=await call('/api/models',{p}));
+const set=async(r,p,m)=>{st=await call('/api/config',{main:st.main,check:st.check,[r]:p?{p,m}:{}})};
+const sample=async(prompt,o={})=>{const r=await call('/api/ask',{prompt,web:!!o.webSearch,tools:!!o.tools,check:/<검증대상>|<under_review>/.test(prompt)},o.signal);o.onText?.({text:r.text,delta:r.text});return r};
+sample.limits=async()=>({webSearch:true});
+window.claude={use:async n=>n==='sample'?sample:n==='downloads'?{save:async({filename,data})=>{const a=mk('a',{href:URL.createObjectURL(new Blob([data])),download:filename});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}:null};
+call('/api/state').then(s=>{st=s;draw();q('ai').open=!(s.main.p&&s.main.m)}).catch(e=>{q('ais').textContent=e.message});
+}</script>

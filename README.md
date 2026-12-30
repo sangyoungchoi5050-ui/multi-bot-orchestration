@@ -34,6 +34,7 @@ That is the whole model. The page makes it visible; the prompts make it reproduc
 |---|---|---|
 | ① | **Working program** — interactive architecture & simulator | `01-pgm/index.html` |
 | ①-2 | **Live runner** — calls Claude to route, work, verify and stop for approval | `01-pgm/live.en.html` (English) · `01-pgm/live.html` (Korean) |
+| ①-3 | **PC runner** — use Claude, ChatGPT or Gemini with your API keys, with separate working and verifying AIs | `01-pgm/pc/` |
 | ② | **Standard prompts** — 11 role prompts + shared protocol (EN/KO/JSON) | `02-standard-prompts/` |
 | ③ | **User manual** — ten-minute tour, how to stand up your own team | `README.md` · `README.ko.md` · `03-user-guide/` |
 | ④ | **Tech spec** — data model, state machine, i18n, extension, limits, tests | `04-tech-spec/` |
@@ -96,6 +97,18 @@ The simulator replays a script. The live runner calls Claude to do real work.
 
 ---
 
+## The PC runner (Claude, ChatGPT, Gemini)
+
+1. Install Python 3.8 or newer and download this repository (**Code → Download ZIP**).
+2. On Windows, double-click `01-pgm/pc/start.bat`. On a Mac, run `sh 01-pgm/pc/start.command`.
+3. Open the page address with `en` at the end for English, add an API key under **AI connection**, then choose the working AI and the verifying AI.
+
+- API usage is billed separately from chat subscriptions. Keys are stored unencrypted on your PC.
+- Tested against stand-in servers that mimic the three services. Not yet tested with real API keys or on Windows.
+- Full guide and security notes (Korean): [`01-pgm/pc/README.md`](01-pgm/pc/README.md)
+
+---
+
 ## Stand up your own team
 
 1. Create one bot per role and paste the matching prompt from `02-standard-prompts/`.
@@ -128,7 +141,7 @@ Test with `05-secure-data/requests/`: send one to the lead and compare its routi
 - Personal data is masked: `김**`, `A사`, `010-****-****`; amounts use bands.
 - No patent number, patent claim analysis, client contract value, credential or server path appears
   in this repository. See `05-secure-data/README.md` for the convention.
-- The simulator (`index.html`) makes no network request. The live runner sends the task and material you enter to Claude, and loads web fonts.
+- The simulator (`index.html`) makes no network request. The live runner sends the task and material you enter to Claude, the PC runner sends them to the AI company you choose, and loads web fonts.
 
 If you adapt this template, keep your real configuration outside the public copy. The
 template is useful because it is generic.
@@ -140,7 +153,7 @@ template is useful because it is generic.
 ```text
 .
 ├─ README.md / README.ko.md
-├─ 01-pgm/ (index.html, live.html, live.en.html)
+├─ 01-pgm/ (index.html, live.html, live.en.html, pc/)
 ├─ 02-standard-prompts/
 │  ├─ bot-prompts.en.md
 │  ├─ bot-prompts.ko.md
